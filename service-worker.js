@@ -1,4 +1,4 @@
-const CACHE = "kweider-customer-v4.5.17";
+const CACHE = "kweider-customer-v4.5.18";
 const CORE = [
   "./",
   "./index.html",
