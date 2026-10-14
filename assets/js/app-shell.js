@@ -15,7 +15,7 @@
     document.head.appendChild(menuLuxuryPanels);
 
     const menuDataSync = document.createElement("script");
-    menuDataSync.src = "assets/js/menu-data-sync.js?v=20261012-details-sync";
+    menuDataSync.src = "assets/js/menu-data-sync.js?v=20261014-image-order-sync";
     menuDataSync.defer = true;
     document.head.appendChild(menuDataSync);
   }
