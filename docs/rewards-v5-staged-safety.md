@@ -23,3 +23,11 @@ One personalized 5% Shopify code per 200-point cycle, £20 minimum eligible spen
 
 ## Current staged test
 Run `node --test tests/shopify-voucher-eligibility.test.mjs` (22 synthetic tests). The module calculates candidate new threshold crossings only. It does not issue a voucher or modify a member. The previous read-only voucher UI is carried forward, but remains unmounted.
+
+## Database stage — 2026-12-23
+- Live schema and existing trigger/function were inspected by read-only queries. The existing legacy 100-point entitlement coverage check found no missing cycles. Existing function execution is not granted to anon/authenticated.
+- `docs/rewards-v5/01-voucher-ledger.DRAFT.sql`: staged, not applied. Preserves the current award routine except for a one-way cutover guard, and reserves only actual threshold crossings in the same points-update transaction. The control defaults to inactive; the original 50/100/200 behavior remains until a separate activation.
+- `02-cutover.DRAFT.sql`: separate guarded cutover; aborts for missing legacy rewards or unexpected reservations. Do not activate before end-to-end Shopify verification.
+- `03-eligibility-readonly-test.sql`: 23/23 synthetic cases passed on PostgreSQL using a SELECT-only CTE, including cutover, duplicate, refund and integer boundary cases. This does not validate DDL, grants, trigger execution or concurrent transactions.
+- `04-isolated-regression-fixture.sql`: psql-only test harness requiring a clean local database named `kweider_rewards_v5_fixture`. Uses fictitious records and asserts pre/post-cutover rewards, cycle uniqueness, balances, permissions. Prepared, not executed because this development environment has no local PostgreSQL server or CLI. Run it in isolation before deriving any Supabase migration.
+- No database schema change or Edge Function deployment has occurred. Keep the implementation drafts out of `supabase/migrations` until tests and review pass. Shopify issuing, verified redemption, customer scope/exclusions, async worker, user interface and notifications are not implemented.
